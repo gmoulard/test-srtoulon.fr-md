@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title and page.layout != "home" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.resume | default: site.description | strip_html | escape }}">
-{% if page.image %}<meta property="og:image" content="{{ page.image }}">{% endif %}
+{% if page.image %}<meta property="og:image" content="{% if page.image contains "://" %}{{ page.image }}{% else %}{{ page.url | append: page.image | absolute_url }}{% endif %}">{% endif %}
 <link rel="icon" href="{{ '/assets/img/logo.webp' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

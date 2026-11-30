@@ -1,0 +1,1 @@
+{% comment %}URL d'une photo d'un récit : nom de fichier du dossier du récit, ou adresse complète.{% endcomment %}{% if include.src contains '://' %}{{ include.src }}{% else %}{{ include.recit.url | append: include.src | relative_url }}{% endif %}

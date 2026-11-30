@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-{% assign recits = site.posts | where_exp: "p", "p.categories contains 'Actualités'" | where_exp: "p", "p.image" %}
-<div class="hero" data-fonds='{{ site.data.fonds | jsonify }}'>
-<div class="bg"><img id="heroBg" src="{{ site.data.fonds | first }}" alt=""></div>
+{% assign recits = site.recits | sort: "date" | reverse | where_exp: "p", "p.categories contains 'Actualités'" | where_exp: "p", "p.image" %}
+{% capture fonds %}{% for f in site.data.fonds %}{% if f contains '://' %}{{ f }}{% else %}{{ f | relative_url }}{% endif %}|{% endfor %}{% endcapture %}{% assign fonds = fonds | split: "|" %}
+<div class="hero" data-fonds='{{ fonds | jsonify }}'>
+<div class="bg"><img id="heroBg" src="{{ fonds | first }}" alt=""></div>
 <div class="wrap">
 <div class="flagbox"><span class="mast"></span>{% include fanion.html %}</div>
 <div class="text">
@@ -24,7 +25,7 @@ layout: default
 <div class="slider" id="stories" aria-roledescription="carrousel" aria-label="Récits de sorties">
 <div class="track">
 {% for p in recits limit: page.nombre_recits %}
-<article class="slide"><img src="{{ p.image }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">{% if p.photos > 1 %}<span class="count">{{ p.photos }} photos</span>{% endif %}
+<article class="slide"><img src="{% include photo.html src=p.image recit=p %}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">{% if p.photos > 1 %}<span class="count">{{ p.photos }} photos</span>{% endif %}
 <div class="cap"><span class="tag">{{ p.activite }}</span><small>{% include date.html date=p.date %}</small><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>{% if p.resume %}<p>{{ p.resume }}</p>{% endif %}<a class="more" href="{{ p.url | relative_url }}">Lire le récit →</a></div></article>
 {% endfor %}
 </div>

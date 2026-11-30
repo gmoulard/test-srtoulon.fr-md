@@ -10,7 +10,7 @@ original: "https://srtoulon.fr/assemble-general-2026/"
 prive: false
 ---
 
-##### [🥂](https://s.w.org/images/core/emoji/17.0.2/svg/1f942.svg) Assemblée générale 2026
+##### 🥂 Assemblée générale 2026
 
 Assemblée Générale 2026 de la SRT : un moment d’échanges et de convivialité
 

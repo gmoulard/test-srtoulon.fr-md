@@ -10,7 +10,7 @@ original: "https://srtoulon.fr/soiree-choucroute-a-la-srt/"
 prive: false
 ---
 
-##### [🥂](https://s.w.org/images/core/emoji/17.0.2/svg/1f942.svg) Retour sur la soirée choucroute
+##### 🥂 Retour sur la soirée choucroute
 
 La SRT a récemment accueilli sa traditionnelle soirée choucroute, qui s'est tenue samedi 7 février à 19 h au club.
 

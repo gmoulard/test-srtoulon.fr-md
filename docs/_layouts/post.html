@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="recit">
 <div class="recit-head">
-{% if page.image %}<img class="recit-photo" src="{{ page.image }}" alt="">{% endif %}
+{% if page.image %}<img class="recit-photo" src="{% include photo.html src=page.image recit=page %}" alt="">{% endif %}
 <div class="wrap"><div class="recit-title">
 <span class="tag">{{ page.activite }}</span>
 <small>{% include date.html date=page.date %}</small>

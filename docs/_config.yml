@@ -5,7 +5,6 @@ lang: fr
 url: "https://gmoulard.github.io"
 baseurl: "/test-srtoulon.fr-md"
 
-permalink: /recits/:title/
 timezone: Europe/Paris
 markdown: kramdown
 kramdown:
@@ -23,8 +22,14 @@ menu:
   - { titre: "Organigramme", lien: "/organigramme/" }
   - { titre: "Contacts", lien: "/contacts/" }
 
+# Un récit = un dossier _recits/<nom-du-récit>/ avec article.md et ses photos.
+collections:
+  recits:
+    output: true
+    permalink: /recits/:path/
+
 defaults:
-  - scope: { path: "", type: posts }
+  - scope: { path: "", type: recits }
     values: { layout: post }
   - scope: { path: "" }
     values: { layout: page }
